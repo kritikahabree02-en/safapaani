@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "title": "Drinking water sources",
+    "area": "KMC Wards 9, 10, 31 & 32 (Baneshwor – Sinamangal), Kathmandu",
+    "isSample": true,
+    "note": "SAMPLE RECORDS. Replace every record with places you visited or phoned yourself, then set isSample to false."
+  },
+  "records": [
+    { "id": 1,  "name": "Himal Jar Refill Centre",     "ward": 10, "tole": "New Baneshwor",   "type": "Jar refill",     "pricePer20L": 45,  "certified": true,  "delivery": true,  "openHours": "6:00–19:00", "openSaturday": true,  "lastChecked": "2026-12-05" },
+    { "id": 2,  "name": "Shuddha Paani Udyog",         "ward": 10, "tole": "Shankhamul Road", "type": "Jar refill",     "pricePer20L": 50,  "certified": true,  "delivery": true,  "openHours": "7:00–18:00", "openSaturday": false, "lastChecked": "2026-12-05" },
+    { "id": 3,  "name": "Ward 10 Public Water ATM",    "ward": 10, "tole": "Buddhanagar",     "type": "Filter station", "pricePer20L": 20,  "certified": true,  "delivery": false, "openHours": "6:00–20:00", "openSaturday": true,  "lastChecked": "2026-12-06" },
+    { "id": 4,  "name": "Bagmati Jar Suppliers",       "ward": 31, "tole": "Mid-Baneshwor",   "type": "Jar refill",     "pricePer20L": 40,  "certified": false, "delivery": true,  "openHours": "6:30–19:30", "openSaturday": true,  "lastChecked": "2026-12-06" },
+    { "id": 5,  "name": "Sinamangal Tanker Sewa",      "ward": 9,  "tole": "Sinamangal",      "type": "Tanker",         "pricePer20L": 12,  "certified": false, "delivery": true,  "openHours": "5:00–17:00", "openSaturday": true,  "lastChecked": "2026-12-07" },
+    { "id": 6,  "name": "Old Baneshwor Dhunge Dhara",  "ward": 9,  "tole": "Old Baneshwor",   "type": "Stone spout",    "pricePer20L": 0,   "certified": false, "delivery": false, "openHours": "Always",     "openSaturday": true,  "lastChecked": "2026-12-07" },
+    { "id": 7,  "name": "Everest Aqua Refill",         "ward": 32, "tole": "Tinkune",         "type": "Jar refill",     "pricePer20L": 55,  "certified": true,  "delivery": true,  "openHours": "7:00–19:00", "openSaturday": false, "lastChecked": "2026-12-08" },
+    { "id": 8,  "name": "Koteshwor Water Tanker",      "ward": 32, "tole": "Koteshwor",       "type": "Tanker",         "pricePer20L": 10,  "certified": false, "delivery": true,  "openHours": "5:00–16:00", "openSaturday": true,  "lastChecked": "2026-12-08" },
+    { "id": 9,  "name": "Shantinagar RO Station",      "ward": 31, "tole": "Shantinagar",     "type": "Filter station", "pricePer20L": 25,  "certified": true,  "delivery": false, "openHours": "6:00–21:00", "openSaturday": true,  "lastChecked": "2026-12-09" },
+    { "id": 10, "name": "Nilo Jar Pasal",              "ward": 31, "tole": "Shantinagar",     "type": "Jar refill",     "pricePer20L": 35,  "certified": false, "delivery": false, "openHours": "8:00–18:00", "openSaturday": true,  "lastChecked": "2026-12-09" },
+    { "id": 11, "name": "Tinkune Dhunge Dhara",        "ward": 32, "tole": "Tinkune",         "type": "Stone spout",    "pricePer20L": 0,   "certified": false, "delivery": false, "openHours": "Always",     "openSaturday": true,  "lastChecked": "2026-12-10" },
+    { "id": 12, "name": "Gaurighat Pure Drops",        "ward": 9,  "tole": "Gaurighat",       "type": "Jar refill",     "pricePer20L": 48,  "certified": true,  "delivery": true,  "openHours": "6:00–18:00", "openSaturday": false, "lastChecked": "2026-12-10" },
+    { "id": 13, "name": "Airport Area Tanker Seva",    "ward": 9,  "tole": "Sinamangal",      "type": "Tanker",         "pricePer20L": 14,  "certified": true,  "delivery": true,  "openHours": "5:30–17:30", "openSaturday": false, "lastChecked": "2026-12-11" },
+    { "id": 14, "name": "Baneshwor Community Filter",  "ward": 10, "tole": "Baneshwor Chowk", "type": "Filter station", "pricePer20L": 15,  "certified": false, "delivery": false, "openHours": "6:00–10:00", "openSaturday": true,  "lastChecked": "2026-12-11" },
+    { "id": 15, "name": "Mount Clear Water Udyog",     "ward": 32, "tole": "Koteshwor",       "type": "Jar refill",     "pricePer20L": 60,  "certified": true,  "delivery": true,  "openHours": "7:00–20:00", "openSaturday": true,  "lastChecked": "2026-12-12" }
+  ]
+}

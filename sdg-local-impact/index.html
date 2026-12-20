@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SafaPaani: find safe, affordable drinking water near you in Baneshwor and Sinamangal, Kathmandu (SDG 6).">
+  <title>SafaPaani – Safe Drinking Water Finder (SDG 6)</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Apply the saved theme before the page paints, so there is no flash of the wrong colours */
+    try { if (localStorage.getItem("safapaani-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" href="#top" id="top">
+        <img src="images/logo.svg" alt="SafaPaani logo: a water drop" width="36" height="36">
+        <span>SafaPaani</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#about"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#info"></use></svg>Why it matters</a></li>
+          <li><a href="#finder"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#search"></use></svg>Find water</a></li>
+          <li><a href="#report"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#circle-plus"></use></svg>Report a place</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Dark mode">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#moon"></use></svg><span class="btn-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">SDG 6 · Clean water and sanitation</p>
+        <h1>Find safe, affordable drinking water near you</h1>
+        <p class="lead">Jar refill shops, water tankers, filter stations and stone spouts in Baneshwor and Sinamangal, compared by price for every 20 litres.</p>
+        <a class="button" href="#finder"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#search"></use></svg>Start searching</a>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <h2 id="about-title">Why this matters</h2>
+          <p><strong>SDG 6</strong> aims for safe, affordable drinking water for everyone by 2030. In our wards, tap water from KUKL arrives only on some days, so most families buy 20-litre jars or book tankers. But prices vary a lot, and not every jar refill shop has a quality certificate.</p>
+          <p>SafaPaani puts these places on one page. You can see who delivers, who is open on Saturday, and the real cost of 20 litres, so you can pick water that is both safe and cheap.</p>
+        </div>
+        <figure class="stat-card">
+          <svg class="icon stat-icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#droplet"></use></svg>
+          <p class="stat-number">400 vs &lt;100</p>
+          <figcaption>
+            Million litres a day that the Kathmandu Valley <em>needs</em> in the dry season, compared with what is <em>supplied</em>.
+            <br><small>Source: <a href="https://kathmandupost.com/miscellaneous/2018/09/22/parched-city">The Kathmandu Post, “Parched city”, 22 Sept 2018</a></small>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="finder" class="finder" aria-labelledby="finder-title">
+      <div class="container">
+        <h2 id="finder-title">Find water</h2>
+        <p class="area-note" id="areaNote"></p>
+        <p class="sample-banner" id="sampleBanner" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#triangle-alert"></use></svg><span id="sampleText"></span></p>
+
+        <form class="controls" id="controls" role="search" onsubmit="return false">
+          <div class="field field-search">
+            <label for="search">Search by name or tole</label>
+            <div class="input-icon">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#search"></use></svg>
+              <input type="search" id="search" placeholder="e.g. Shantinagar" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="typeFilter">Type</label>
+            <select id="typeFilter">
+              <option value="all">All types</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sortBy">Sort by price</label>
+            <select id="sortBy">
+              <option value="none">Default order</option>
+              <option value="asc">Cheapest first</option>
+              <option value="desc">Most expensive first</option>
+            </select>
+          </div>
+          <div class="field field-check">
+            <input type="checkbox" id="favOnly">
+            <label for="favOnly"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#heart"></use></svg>Saved only</label>
+          </div>
+          <div class="field field-actions">
+            <button type="button" class="button button-ghost" id="shareBtn"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#link"></use></svg><span id="shareLabel">Copy link to this view</span></button>
+          </div>
+        </form>
+
+        <div class="summary" id="summary" aria-live="polite"></div>
+
+        <h3 class="chart-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#chart-bar"></use></svg>Price for 20 litres (Rs)</h3>
+        <div class="chart" id="chart" role="img" aria-label="Bar chart of prices"></div>
+
+        <p class="status" id="status" role="status"></p>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section id="report" class="report" aria-labelledby="report-title">
+      <div class="container">
+        <h2 id="report-title">Report a new place</h2>
+        <p>Know a water source we missed? Add it here. It is saved in this browser.</p>
+        <form id="reportForm" class="report-form" novalidate>
+          <div class="field">
+            <label for="fName">Place name <span aria-hidden="true">*</span></label>
+            <input type="text" id="fName" name="name" required minlength="3" aria-describedby="fName-error">
+            <p class="error" id="fName-error"></p>
+          </div>
+          <div class="field">
+            <label for="fTole">Tole / area <span aria-hidden="true">*</span></label>
+            <input type="text" id="fTole" name="tole" required aria-describedby="fTole-error">
+            <p class="error" id="fTole-error"></p>
+          </div>
+          <div class="field">
+            <label for="fWard">Ward number <span aria-hidden="true">*</span></label>
+            <input type="number" id="fWard" name="ward" required min="1" max="32" aria-describedby="fWard-error">
+            <p class="error" id="fWard-error"></p>
+          </div>
+          <div class="field">
+            <label for="fType">Type <span aria-hidden="true">*</span></label>
+            <select id="fType" name="type" required aria-describedby="fType-error">
+              <option value="">Choose a type</option>
+              <option>Jar refill</option>
+              <option>Tanker</option>
+              <option>Filter station</option>
+              <option>Stone spout</option>
+            </select>
+            <p class="error" id="fType-error"></p>
+          </div>
+          <div class="field">
+            <label for="fPrice">Price for 20 litres (Rs) <span aria-hidden="true">*</span></label>
+            <input type="number" id="fPrice" name="pricePer20L" required min="0" max="500" aria-describedby="fPrice-error">
+            <p class="error" id="fPrice-error"></p>
+          </div>
+          <div class="field">
+            <label for="fHours">Opening hours</label>
+            <input type="text" id="fHours" name="openHours" placeholder="e.g. 6:00–19:00">
+          </div>
+          <fieldset class="field checks">
+            <legend>Extra details</legend>
+            <label><input type="checkbox" name="certified"> Has a quality certificate</label>
+            <label><input type="checkbox" name="delivery"> Delivers to homes</label>
+            <label><input type="checkbox" name="openSaturday"> Open on Saturday</label>
+          </fieldset>
+          <button type="submit" class="button"><svg class="icon" aria-hidden="true" focusable="false"><use href="images/icons.svg#circle-plus"></use></svg>Add place</button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>SafaPaani · Web Technology (BIT60124) Assignment 1 · Phoenix College of Management</p>
+      <p>Data collected by the author. See <a href="sources.md">sources.md</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
